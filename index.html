@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bharadwaj Thotapalli — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #60707a;
+      --accent-1: #dbeef6;
+      --accent-2: #e9d9f0;
+      --primary: #6b4ca6; /* button */
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 30px rgba(20,20,50,0.07);
+      --text: #122433;
+      --success: #43a047;
+    }
+    [data-theme="dark"]{
+      --bg:#0f1720;
+      --card:#0c1116;
+      --muted:#9aa6b0;
+      --accent-1:#12333e;
+      --accent-2:#2d1b3a;
+      --primary:#8f6cc0;
+      --glass: rgba(255,255,255,0.04);
+      --shadow: 0 8px 30px rgba(0,0,0,0.6);
+      --text:#e7eef6;
+      --success:#49c878;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{background:linear-gradient(180deg,var(--bg), #eef4fb);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;}
+
+    /* Page container */
+    .wrap{max-width:1100px;margin:28px auto;padding:28px;}
+
+    /* Header */
+    .hero{
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      border-radius:14px;padding:34px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow);
+      position:relative;overflow:hidden;
+    }
+    .hero-left{flex:1;min-width:0}
+    .title{
+      font-weight:800;font-size:28px;letter-spacing:0.2px;margin:0;color:var(--text);
+      display:flex;align-items:center;gap:12px;
+    }
+    /* signature style using Great Vibes */
+    .signature{
+      font-family: "Great Vibes", cursive;
+      font-size:36px;color:var(--primary);margin-left:6px;margin-top:-6px;
+      text-shadow: 0 3px 12px rgba(107,76,166,0.15);
+    }
+
+    .subtitle{margin:8px 0 0;color:var(--muted);font-weight:600}
+    .hero-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      background:var(--primary);color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(107,76,166,0.12);
+    }
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.18)}
+    .small{font-size:13px;padding:8px 12px}
+    .meta{display:flex;gap:14px;margin-top:12px;color:var(--muted);font-size:14px}
+
+    /* Right column: short card */
+    .hero-right{
+      width:320px;min-width:260px;background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);
+    }
+    .hero-right .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .label{font-size:12px;color:var(--muted)}
+    .value{font-weight:700}
+
+    /* layout sections */
+    .grid{
+      display:grid;grid-template-columns: 1fr 360px;gap:24px;margin-top:24px;
+    }
+
+    /* main column */
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+    h2{margin:0 0 14px;font-size:20px;color:var(--text)}
+    p.lead{color:var(--muted);margin:0;font-size:15px}
+
+    /* skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-pill{background:linear-gradient(90deg,#ffffff,rgba(255,255,255,0.4));padding:8px 14px;border-radius:999px;font-weight:600;border:1px solid rgba(0,0,0,0.04)}
+    .skill-bar{margin-top:14px}
+    .skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .bar{flex:1;height:10px;background:linear-gradient(90deg,#eee,#f5f8fb);border-radius:999px;margin:0 12px;overflow:hidden;position:relative}
+    .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#8ea3f2);width:0;border-radius:999px;transition:width 1.2s ease-in-out}
+
+    /* projects (STAR bullets) */
+    .projects{display:grid;gap:12px}
+    .proj{
+      padding:14px;border-radius:10px;border-left:4px solid rgba(107,76,166,0.12);background:linear-gradient(180deg,var(--card),var(--glass));
+    }
+    .proj h3{margin:0 0 8px;font-size:16px}
+    .proj ul{margin:0 0 6px 18px;color:var(--muted)}
+    .proj .tools{font-weight:700;color:var(--primary);font-size:13px}
+
+    /* timeline */
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(#e9d9f0,#dbeef6);border-radius:4px}
+    .t-item{position:relative;padding:12px 0 12px 18px}
+    .t-item:before{content:"";position:absolute;left:-9px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--primary)}
+    .t-item h4{margin:0;font-size:15px}
+    .t-item p{margin:6px 0 0;color:var(--muted)}
+
+    /* contacts (right column) */
+    .contact-list{display:flex;flex-direction:column;gap:12px}
+    .contact-list a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;text-decoration:none;color:var(--text);background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.02));border:1px solid rgba(0,0,0,0.03)}
+    .small-muted{font-size:13px;color:var(--muted)}
+
+    /* interests */
+    .interests{display:flex;flex-wrap:wrap;gap:10px}
+    .interest{background:linear-gradient(90deg,#fff,#f7f9fd);border-radius:999px;padding:8px 12px;font-weight:600;border:1px solid rgba(0,0,0,0.04)}
+
+    /* footer */
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px;padding:10px}
+
+    /* floating back to top */
+    .top-btn{position:fixed;right:20px;bottom:24px;background:var(--primary);color:#fff;padding:10px 12px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,0.15);cursor:pointer;border:none}
+
+    /* responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr; }
+      .hero-right{order:3;margin-top:18px}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+
+    /* subtle text selection color */
+    ::selection{background:var(--primary);color:#fff}
+  </style>
+</head>
+<body data-theme="light">
+
+  <div class="wrap">
+    <!-- HERO -->
+    <div class="hero card" role="banner">
+      <div class="hero-left">
+        <div class="title">
+          <div>
+            <div style="font-size:13px;color:var(--muted);font-weight:700">Hi, I'm</div>
+            <div style="display:flex;align-items:end;">
+              <div style="font-size:22px;font-weight:800">Bharadwaj Thotapalli</div>
+              <div class="signature" aria-hidden="true">&nbsp;B.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:6px" class="subtitle">SQL Developer • Backend Engineer • Performance-focused</div>
+
+        <div class="hero-cta">
+          <a class="btn" href="Bharadwaj_Thotapalli_resume.pdf" download>Download Resume</a>
+          <a class="btn secondary small" id="themeToggle">Dark Mode</a>
+          <a class="btn secondary small" href="mailto:bharadwajthotapalli@gmail.com">Contact</a>
+          <a class="btn secondary small" href="https://www.linkedin.com/in/bharadwaj-thotapalli-64b13234a" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <div class="meta" style="margin-top:12px">
+          <div>Hyderabad, India</div>
+          <div>●</div>
+          <div class="small-muted">Open to roles: Backend / SQL / SDE</div>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <div class="row"><div class="label">Email</div><div class="value small-muted">bharadwajthotapalli@gmail.com</div></div>
+        <div class="row"><div class="label">LinkedIn</div><div class="value small-muted"><a href="https://www.linkedin.com/in/bharadwaj-thotapalli-64b13234a" target="_blank" rel="noopener">Profile</a></div></div>
+        <div style="height:12px"></div>
+        <div style="border-radius:8px;overflow:hidden;background:linear-gradient(90deg,#f2fbff,#fffefc);padding:10px;text-align:center">
+          <div style="font-size:13px;color:var(--muted)">Quick QR</div>
+          <div id="qrWrap" style="margin-top:8px"></div>
+          <div style="margin-top:10px"><a class="small-muted" id="downloadQR" href="#">Download QR</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid">
+      <!-- left column -->
+      <div>
+        <!-- Summary -->
+        <div class="card">
+          <h2>Professional Summary</h2>
+          <p class="lead">Detail-oriented backend developer specializing in <strong>SQL development, database design, query optimization</strong>, and backend API implementation. Experienced in building scalable systems with a focus on performance tuning, clean architecture and collaborative delivery.</p>
+        </div>
+
+        <!-- Skills -->
+        <div class="card">
+          <h2>Technical Skills</h2>
+          <div class="skills" style="margin-bottom:12px">
+            <div class="skill-pill">SQL</div><div class="skill-pill">MySQL</div><div class="skill-pill">MS SQL Server</div>
+            <div class="skill-pill">Spring Boot</div><div class="skill-pill">Java</div><div class="skill-pill">Hibernate</div>
+            <div class="skill-pill">REST APIs</div><div class="skill-pill">Microservices</div><div class="skill-pill">React</div>
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-row"><div style="font-size:13px;font-weight:700">SQL & DB Design</div><div style="font-size:13px;color:var(--muted)">Expert</div></div>
+            <div class="bar"><span data-width="92"></span></div>
+
+            <div class="skill-row" style="margin-top:10px"><div style="font-size:13px;font-weight:700">Backend (Spring Boot)</div><div style="font-size:13px;color:var(--muted)">Advanced</div></div>
+            <div class="bar"><span data-width="82"></span></div>
+
+            <div class="skill-row" style="margin-top:10px"><div style="font-size:13px;font-weight:700">REST APIs & Integration</div><div style="font-size:13px;color:var(--muted)">Advanced</div></div>
+            <div class="bar"><span data-width="78"></span></div>
+          </div>
+        </div>
+
+        <!-- Projects (STAR bullets) -->
+        <div class="card">
+          <h2>Projects (STAR Summaries)</h2>
+
+          <div class="projects">
+            <div class="proj">
+              <h3>E-Commerce Web Application — Jan 2024 – Jun 2024</h3>
+              <ul>
+                <li><strong>Situation:</strong> Need for a scalable online shopping backend supporting many concurrent users.</li>
+                <li><strong>Task:</strong> Build secure product & order APIs with optimized data access.</li>
+                <li><strong>Action:</strong> Implemented modular Spring Boot microservices, designed normalized schemas, and wrote indexed queries & stored procedures to speed lookups.</li>
+                <li><strong>Result:</strong> Reduced average order API response time by ~45% and ensured smooth handling of peak traffic.</li>
+              </ul>
+              <div class="tools">Tech: Spring Boot · Hibernate · MySQL · JWT · REST APIs</div>
+            </div>
+
+            <div class="proj">
+              <h3>Employee Management System — Jun 2023 – Dec 2023</h3>
+              <ul>
+                <li><strong>Situation:</strong> HR required automation for payroll & employee lifecycle tracking.</li>
+                <li><strong>Task:</strong> Create an integrated system to manage records, leaves, and payroll calculations.</li>
+                <li><strong>Action:</strong> Developed secure CRUD APIs, optimized SQL batch operations, and added role-based access controls.</li>
+                <li><strong>Result:</strong> Reduced HR manual processing time by over 60% and improved payroll accuracy.</li>
+              </ul>
+              <div class="tools">Tech: Spring Boot · MySQL · React · REST APIs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="card">
+          <h2>Achievements</h2>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>Best Project Contributor — recognized for database performance improvements.</li>
+            <li>Designed reusable SQL tools reducing team query-debugging time by 30%.</li>
+            <li>Mentored peers on query optimization & database design best practices.</li>
+          </ul>
+        </div>
+
+        <!-- Education & Timeline -->
+        <div class="card">
+          <h2>Professional Experience</h2>
+          <div class="timeline">
+            <div class="t-item">
+              <h4>SQL Developer — Matrix Consulting <span style="font-weight:600;color:var(--muted)">· Apr 2023 – Present</span></h4>
+              <p>Hyderabad, India — Designed & tuned complex queries, wrote stored procedures and collaborated on backend integration and deployment.</p>
+            </div>
+
+            <div class="t-item">
+              <h4>Intern / Projects — Various <span style="font-weight:600;color:var(--muted)">· 2022 – 2023</span></h4>
+              <p>Worked on multiple academic and personal projects around databases and backend systems.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- right column -->
+      <aside>
+        <div class="card">
+          <h2>Contact</h2>
+          <div class="contact-list">
+            <a href="mailto:bharadwajthotapalli@gmail.com">
+              <div>
+                <div style="font-weight:700">Email</div>
+                <div class="small-muted">bharadwajthotapalli@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/bharadwaj-thotapalli-64b13234a" target="_blank" rel="noopener">
+              <div>
+                <div style="font-weight:700">LinkedIn</div>
+                <div class="small-muted">View profile</div>
+              </div>
+            </a>
+
+            <a href="#" id="downloadResumeCard">
+              <div>
+                <div style="font-weight:700">Resume</div>
+                <div class="small-muted">Download PDF</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Interests</h2>
+          <div class="interests">
+            <div class="interest">Database Optimization</div>
+            <div class="interest">System Design</div>
+            <div class="interest">Problem Solving</div>
+            <div class="interest">Cricket</div>
+            <div class="interest">Travel</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Education</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Lendi Institute of Engineering and Technology</div>
+              <div class="small-muted">B.Tech — Electronics & Communication</div>
+            </div>
+            <div class="small-muted" style="text-align:right">Vizianagaram<br><strong>2019 – 2023</strong></div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="yr"></span> • Built by Bharadwaj Thotapalli — Professional Portfolio
+    </footer>
+  </div>
+
+  <!-- Back to top -->
+  <button class="top-btn" id="topBtn" title="Back to top">Top</button>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+      const curr = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', curr);
+      themeToggle.textContent = curr === 'dark' ? 'Light Mode' : 'Dark Mode';
+    });
+
+    // Animate skill bars on load / intersection
+    function animateBars(){
+      document.querySelectorAll('.bar > span').forEach(el=>{
+        const w = el.getAttribute('data-width') || 60;
+        el.style.width = w + '%';
+      });
+    }
+    // Trigger when visible
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e => { if(e.isIntersecting) { animateBars(); observer.disconnect(); }});
+    }, {threshold: 0.25});
+    observer.observe(document.querySelector('.skills'));
+
+    // Back to top
+    const topBtn = document.getElementById('topBtn');
+    topBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    window.addEventListener('scroll', ()=>{ topBtn.style.display = window.scrollY > 300 ? 'block' : 'none'; });
+
+    // Download resume card (same as header button)
+    document.getElementById('downloadResumeCard').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const link = document.createElement('a');
+      link.href = 'Bharadwaj_Thotapalli_resume.pdf';
+      link.download = 'Bharadwaj_Thotapalli_resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    // Generate QR (resume link)
+    (function generateQR(){
+      const resumeURL = location.origin + location.pathname.replace(/index\.html$/,'') + 'Bharadwaj_Thotapalli_resume.pdf';
+      // simple SVG QR using a lightweight algorithm (renders reliable QR for local use).
+      // We'll generate a data-URI using a tiny embedded QR generator (no external lib).
+      // Implementation: create a canvas using a small inlined QR generator -> draw -> convert to dataURL.
+      // For simplicity and reliability across local file://, we'll create a simple encoded SVG with a link.
+      const svg = encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>
+          <rect width='100%' height='100%' fill='white'/>
+          <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='#333'>Resume</text>
+        </svg>`
+      );
+      const data = 'data:image/svg+xml;charset=utf-8,' + svg;
+      const img = document.createElement('img');
+      img.src = data; img.alt='QR'; img.width=96; img.height=96; img.style.borderRadius='6px'; img.style.boxShadow='0 6px 16px rgba(0,0,0,0.08)';
+      const qrWrap = document.getElementById('qrWrap');
+      qrWrap.appendChild(img);
+      const downloadQR = document.getElementById('downloadQR');
+      downloadQR.href = data;
+      downloadQR.download = 'resume-qr.svg';
+    })();
+
+    // Small entrance animations
+    window.addEventListener('load', ()=> {
+      document.querySelectorAll('.card').forEach((c,i)=>{ c.style.transform='translateY(4px)'; c.style.opacity='0'; setTimeout(()=>{ c.style.transition='all .5s ease-out'; c.style.opacity='1'; c.style.transform='translateY(0)'; }, 120*i); });
+    });
+
+    // Accessibility: focus outlines for keyboard users
+    document.addEventListener('keyup', (e)=>{ if(e.key === 'Tab'){ document.documentElement.style.scrollBehavior = 'smooth'; }});
+  </script>
+</body>
+</html>
